@@ -22,7 +22,7 @@ if (!isset($_SESSION['user'])) {
 <main class="home-hero">
   <div class="hero-center">
     <h1>Proiect PAI</h1>
-    <p class="hero-name">CIOCIRTAU ANCUTA</p>
+    <p class="hero-name">Ciocîrtău Ancuța</p>
 
     <div class="hero-actions">
   <div class="hero-buttons">
@@ -47,7 +47,7 @@ if (!isset($_SESSION['user'])) {
         <a href="cv.php">CV</a>
         <a href="portofoliu.php">Portofoliu</a>
         <a href="hobby.php">Hobby</a>
-        <a href="map.php">Map</a>
+        <a href="map.php">Hartă</a>
         <a href="logout.php">Logout</a>
       </div>
     </header>
@@ -56,7 +56,7 @@ if (!isset($_SESSION['user'])) {
 
 
     <footer class="footer">
-      © <?= date('Y') ?> Ciocirtau Ancuta • Programarea Aplicațiilor Internet
+      © <?= date('Y') ?> Ciocîrtău Ancuța • Programarea Aplicațiilor Internet
     </footer>
   </div>
 </body>

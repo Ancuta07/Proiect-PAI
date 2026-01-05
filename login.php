@@ -4,18 +4,24 @@ include "db.php";
 
 $message = "";
 
-// LOGIN
+/* ================= LOGIN ================= */
 if (isset($_POST['login'])) {
-    $user = $_POST['user'];
-    $pass = $_POST['pass'];
+    $user = trim($_POST['user']);
+    $pass = trim($_POST['pass']);
 
-    $query = $cnx->prepare("SELECT * FROM users WHERE username=? AND password=?");
+    $query = $cnx->prepare(
+        "SELECT * FROM users WHERE username=? AND password=? LIMIT 1"
+    );
     $query->bind_param("ss", $user, $pass);
     $query->execute();
     $result = $query->get_result();
 
-    if ($result->num_rows == 1) {
-        $_SESSION['user'] = $user;
+    if ($result->num_rows === 1) {
+        $userData = $result->fetch_assoc();
+
+        $_SESSION['user'] = $userData['username'];
+        $_SESSION['role'] = $userData['role'];
+
         header("Location: index.php");
         exit;
     } else {
@@ -23,25 +29,42 @@ if (isset($_POST['login'])) {
     }
 }
 
-// REGISTER
+/* ================= REGISTER ================= */
 if (isset($_POST['register'])) {
-    $user = $_POST['new_user'];
-    $pass = $_POST['new_pass'];
+    $user = trim($_POST['new_user']);
+    $pass = trim($_POST['new_pass']);
+    $role = $_POST['role'];
 
-    $query = $cnx->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
-    $query->bind_param("ss", $user, $pass);
-    $query->execute();
+    // verifică dacă utilizatorul există deja
+    $check = $cnx->prepare(
+        "SELECT id FROM users WHERE username=?"
+    );
+    $check->bind_param("s", $user);
+    $check->execute();
+    $check->store_result();
 
-    $message = "Cont creat cu succes!";
+    if ($check->num_rows > 0) {
+        $message = "Utilizatorul există deja!";
+    } else {
+        $query = $cnx->prepare(
+            "INSERT INTO users (username, password, role) VALUES (?, ?, ?)"
+        );
+        $query->bind_param("sss", $user, $pass, $role);
+        $query->execute();
+
+        $message = "Cont creat cu succes!";
+    }
 }
 ?>
-<link rel="stylesheet" href="style.css">
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
 <title>Autentificare</title>
-
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
@@ -107,7 +130,7 @@ body {
     color: black;
 }
 
-input {
+input, select {
     width: 100%;
     padding: 12px;
     border-radius: 8px;
@@ -118,6 +141,10 @@ input {
     color: white;
     outline: none;
     font-size: 15px;
+}
+
+select option {
+    background: #142048;
 }
 
 button {
@@ -144,15 +171,6 @@ button:hover {
     display: block;
 }
 
-#suggestions {
-    display: none;
-    font-size: 13px;
-    color: #eee;
-    background: rgba(0,0,0,0.4);
-    padding: 5px;
-    border-radius: 6px;
-}
-
 .message {
     text-align: center;
     margin-top: 12px;
@@ -162,8 +180,6 @@ button:hover {
 
 <script>
 $(document).ready(function(){
-
-    // TAB SWITCHER
     $(".tab").click(function(){
         $(".tab").removeClass("active");
         $(this).addClass("active");
@@ -173,20 +189,8 @@ $(document).ready(function(){
         $("#" + target).addClass("active");
     });
 
-    // Default: login tab
     $("#tab-login").addClass("active");
     $("#login-section").addClass("active");
-
-    // AJAX username suggestions
-    $("#loginUser").keyup(function(){
-        let text = $(this).val();
-
-        $.ajax({
-            url : "searchUser.php",
-            method: "POST",
-            data: {query: text},
-        });
-    });
 });
 </script>
 
@@ -194,13 +198,9 @@ $(document).ready(function(){
 <body>
 
 <div class="auth-wrapper">
-
-    <div class="logo">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/PAI_Logo.png/600px-PAI_Logo.png" alt="PAI Logo">
-    </div>
+    
 
     <div class="card">
-
         <div class="tabs">
             <div class="tab" id="tab-login" data-target="login-section">Login</div>
             <div class="tab" id="tab-register" data-target="register-section">Register</div>
@@ -210,11 +210,10 @@ $(document).ready(function(){
         <div id="login-section" class="form-section">
             <form method="POST">
                 <label>User:</label>
-                <input type="text" name="user" id="loginUser" autocomplete="off">
-                <div id="suggestions"></div>
+                <input type="text" name="user" id="loginUser" autocomplete="off" required>
 
                 <label>Parola:</label>
-                <input type="password" name="pass">
+                <input type="password" name="pass" required>
 
                 <button type="submit" name="login">Autentificare</button>
             </form>
@@ -224,17 +223,23 @@ $(document).ready(function(){
         <div id="register-section" class="form-section">
             <form method="POST">
                 <label>User nou:</label>
-                <input type="text" name="new_user">
+                <input type="text" name="new_user" required>
 
                 <label>Parolă:</label>
-                <input type="password" name="new_pass">
+                <input type="password" name="new_pass" required>
+
+                <label>Rol:</label>
+                <select name="role">
+                    <option value="user">User Normal</option>
+                    <option value="admin">Admin (Full Access)</option>
+                    <option value="viewer">Viewer (Read-Only)</option>
+                </select>
 
                 <button type="submit" name="register">Creează cont</button>
             </form>
         </div>
 
         <div class="message"><?= $message ?></div>
-
     </div>
 </div>
 

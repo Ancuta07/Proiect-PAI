@@ -24,7 +24,7 @@ if (!isset($_SESSION['user'])) {
         <a href="cv.php">CV</a>
         <a href="portofoliu.php">Portofoliu</a>
         <a href="hobby.php">Hobby</a>
-        <a href="map.php">Map</a>
+        <a href="map.php">Hartă</a>
         <a class="btn-primary" href="logout.php">Logout</a>
       </nav>
       <!-- mobile -->
@@ -36,7 +36,7 @@ if (!isset($_SESSION['user'])) {
         <a href="cv.php">CV</a>
         <a href="portofoliu.php">Portofoliu</a>
         <a href="hobby.php">Hobby</a>
-        <a href="map.php">Map</a>
+        <a href="map.php">Hartă</a>
         <a href="logout.php">Logout</a>
       </div>
     </header>
@@ -44,7 +44,7 @@ if (!isset($_SESSION['user'])) {
    <!-- page content starts here -->
     <div class="hobby-wrapper">
       <h1>Hobby-urile Mele</h1>
-      <p class="hobby-intro">Activități care mă inspiră și mă ajută să mă dezvolt constant</p>
+     
       
       <div class="hobbies-grid">
         
@@ -121,7 +121,7 @@ if (!isset($_SESSION['user'])) {
       </div>
     </div>
     <footer class="footer">
-      © <?= date('Y') ?> Ciocirtau Ancuta • Programarea Aplicațiilor Internet
+      © <?= date('Y') ?> Ciocîrtău Ancuța • Programarea Aplicațiilor Internet
     </footer>
   </div>
 </body>

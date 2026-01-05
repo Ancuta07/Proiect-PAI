@@ -35,7 +35,7 @@ if (!isset($_SESSION['user'])) {
         <a href="cv.php">CV</a>
         <a href="portofoliu.php">Portofoliu</a>
         <a href="hobby.php">Hobby</a>
-        <a href="map.php">Map</a>
+        <a href="map.php">Hartă</a>
         <a class="btn-primary" href="logout.php">Logout</a>
       </nav>
 
@@ -48,7 +48,7 @@ if (!isset($_SESSION['user'])) {
         <a href="cv.php">CV</a>
         <a href="portofoliu.php">Portofoliu</a>
         <a href="hobby.php">Hobby</a>
-        <a href="map.php">Map</a>
+        <a href="map.php">Hartă</a>
         <a href="logout.php">Logout</a>
       </div>
     </header>
@@ -63,16 +63,16 @@ if (!isset($_SESSION['user'])) {
   <img src="poza2.jpg" alt="Poza profil" class="cv-profile-photo">
 
   <div class="cv-profile-info">
-    <h1>Numele Tău</h1>
+    <h1>Ciocîrtău Ancuța</h1>
      <p class="cv-role">Student / Junior Software & Web Development</p>
 
     <p class="cv-text">
    <ul class="cv-list">
-          <li><strong>Data nașterii:</strong> 12.05.2002</li>
+          <li><strong>Data nașterii:</strong> 07.10.1986</li>
           <li><strong>Naționalitate:</strong> Română</li>
           <li><strong>Adresă:</strong> Brașov, România</li>
-          <li><strong>Email:</strong> nume.prenume@email.com</li>
-          <li><strong>Telefon:</strong> +40 7xx xxx xxx</li>
+          <li><strong>Email:</strong> ancutaciocirtau@yahoo.com</li>
+          <li><strong>Telefon:</strong> +40 757 255 308</li>
         </ul>
     </p>
 
@@ -201,25 +201,19 @@ if (!isset($_SESSION['user'])) {
     </main>
 
     <footer class="footer">
-      © <?= date('Y') ?> Ciocirtau Ancuta • Programarea Aplicațiilor Internet
+      © <?= date('Y') ?> Ciocîrtău Ancuța • Programarea Aplicațiilor Internet
     </footer>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
  <script>
 function generatePDF() {
-  // Scroll sus pentru a fi sigur că începe de la top
-  window.scrollTo(0, 0);
-  
+  window.scrollTo(0, 0);// Scroll sus pentru a fi sigur că începe de la top
   const element = document.querySelector('.cv-wrapper');
-  
-  // Ascunde header-ul și butonul temporar
-  const header = document.querySelector('.header');
+  const header = document.querySelector('.header');// Ascunde header-ul și butonul temporar
   const downloadSection = document.querySelector('.cv-card.center');
-  
   if (header) header.style.display = 'none';
   if (downloadSection) downloadSection.style.display = 'none';
-  
   // Așteaptă puțin ca DOM-ul să se actualizeze
   setTimeout(() => {
     const opt = {
