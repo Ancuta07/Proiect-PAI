@@ -65,7 +65,7 @@ if (!isset($_SESSION['user'])) {
         <!-- Hobby 2 - Sport -->
         <div class="hobby-card">
           <div class="hobby-image-container">
-            <img src="sport.jpeg" alt="Sport și fitness" class="hobby-img">
+            <img src="sport.jpg" alt="Sport și fitness" class="hobby-img">
             <div class="hobby-overlay">
               <span class="hobby-icon">💪</span>
             </div>

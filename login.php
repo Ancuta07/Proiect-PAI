@@ -6,16 +6,20 @@ $message = "";
 
 // LOGIN
 if (isset($_POST['login'])) {
-    $user = $_POST['user'];
-    $pass = $_POST['pass'];
+    $user = trim($_POST['user']);
+    $pass = trim($_POST['pass']);
 
-    $query = $cnx->prepare("SELECT * FROM users WHERE username=? AND password=?");
+    $query = $cnx->prepare(
+        "SELECT * FROM users WHERE username=? AND password=? LIMIT 1"
+    );
     $query->bind_param("ss", $user, $pass);
     $query->execute();
     $result = $query->get_result();
 
-    if ($result->num_rows == 1) {
-        $_SESSION['user'] = $user;
+    if ($result->num_rows === 1) {
+        $row = $result->fetch_assoc();
+        $_SESSION['user'] = $row['username'];
+        $_SESSION['role'] = $row['role'];   // 🔑 important
         header("Location: index.php");
         exit;
     } else {
@@ -23,17 +27,32 @@ if (isset($_POST['login'])) {
     }
 }
 
+
 // REGISTER
 if (isset($_POST['register'])) {
-    $user = $_POST['new_user'];
-    $pass = $_POST['new_pass'];
+    $user = trim($_POST['new_user']);
+    $pass = trim($_POST['new_pass']);
+    $role = 'user'; // default user normal
 
-    $query = $cnx->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
-    $query->bind_param("ss", $user, $pass);
-    $query->execute();
+    // verifică dacă există deja
+    $check = $cnx->prepare("SELECT id FROM users WHERE username=?");
+    $check->bind_param("s", $user);
+    $check->execute();
+    $check->store_result();
 
-    $message = "Cont creat cu succes!";
+    if ($check->num_rows > 0) {
+        $message = "Utilizatorul există deja!";
+    } else {
+        $query = $cnx->prepare(
+            "INSERT INTO users (username, password, role) VALUES (?, ?, ?)"
+        );
+        $query->bind_param("sss", $user, $pass, $role);
+        $query->execute();
+
+        $message = "Cont creat cu succes!";
+    }
 }
+
 ?>
 <link rel="stylesheet" href="style.css">
 <!DOCTYPE html>
@@ -194,10 +213,6 @@ $(document).ready(function(){
 <body>
 
 <div class="auth-wrapper">
-
-    <div class="logo">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/PAI_Logo.png/600px-PAI_Logo.png" alt="PAI Logo">
-    </div>
 
     <div class="card">
 
